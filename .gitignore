@@ -1,0 +1,29 @@
+# Personal exports and backups are private. Keep them outside this project.
+*.[jJ][sS][oO][nN]
+*.[cC][sS][vV]
+*.tsv
+*.xlsx
+*.db
+*.sqlite*
+*.ldb
+*.bak
+*.zip
+*.tar*
+*.gz
+backups/
+backup/
+exports/
+data/
+*.indexeddb*
+.env*
+*.log
+
+# Local-only files
+.DS_Store
+Thumbs.db
+__MACOSX/
+node_modules/
+_site/
+__pycache__/
+test-results/
+playwright-report/

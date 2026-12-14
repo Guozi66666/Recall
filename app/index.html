@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="知忆">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="个人医学背诵与间隔复习。只在设备上保存，支持离线学习。">
+<title>知忆 · Recall</title>
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./review.css">
+<link rel="stylesheet" href="./stats.css">
+<script type="module" src="./main.js"></script>
+</head>
+<body>
+<aside></aside>
+<main>
+  <div class="empty" id="opening">
+    <img src="./logo.svg" width="50" alt="">
+    <h2>正在打开知忆</h2>
+    <p>如未能打开，请通过正式网址访问。首次使用需联网。</p>
+  </div>
+</main>
+<script>
+if (location.protocol === 'file:') {
+  document.querySelector('#opening h2').textContent='请通过网址打开知忆'
+  document.querySelector('#opening p').textContent='直接双击文件不能启动离线应用。请打开压缩包里的《知忆使用与部署指南》，从第 5 页开始免费部署。'
+}
+</script>
+<nav class="tabs" aria-label="主导航"></nav>
+<noscript>请开启浏览器的 JavaScript 以使用知忆。</noscript>
+</body>
+</html>
