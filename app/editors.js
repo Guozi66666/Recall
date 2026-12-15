@@ -55,6 +55,7 @@ export function details(ctx,c){
       <div class="subject-caption">${badge(s)}${esc([s.name,c.category,c.demo?'演示':''].filter(Boolean).join(' · '))}</div>
       <h2>${esc(c.title)}</h2>
       <div class="answer">${esc(c.answer)}</div>
+      ${c.origin?`<p class="source-note">${icon('file-text',16)} ${esc([c.origin.name,c.origin.source].filter(Boolean).join(' · '))}</p>`:''}
       ${c.tags.length?`<div class="tags">${c.tags.map(t=>`<span># ${esc(t)}</span>`).join('')}</div>`:''}
       <p>${grades[c.grade]||'未学习'}　·　${c.due<=today()?'今日待复习':'下次复习 '+c.due}</p>
     </div>

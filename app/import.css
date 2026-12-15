@@ -1,0 +1,103 @@
+/* Batch import shares the app's dialog and theme tokens. */
+.import-open{height:43px;color:var(--accent)}
+.toolbar .tinted{margin-left:auto}
+.toolbar{justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.pack-filter{background:var(--soft);color:var(--accent);font-weight:500;font-size:14px;padding:9px 12px;border-radius:12px;display:inline-flex;gap:9px;align-items:center;max-width:100%;overflow-wrap:anywhere;text-align:left;margin:-10px 0 19px}
+.source-note{display:flex;gap:8px;align-items:center}
+dialog.import-dialog{width:670px;overflow:hidden}
+.imp{display:flex;flex-direction:column;max-height:inherit}
+.imp .pop-foot,.imp .pop-head{flex:none}
+.imp-body{overflow:auto;overscroll-behavior:contain;gap:14px;padding-block:20px}
+.imp-pills,.imp-line,.imp-step,.imp-link,.privacy,.imp-outline,.imp-row,.pack-list article,.pack-list button[data-view]{display:flex;align-items:center}
+.imp-line{gap:8px;justify-content:space-between;flex-wrap:wrap}
+.imp-line b{font-weight:590;letter-spacing:-.2px}
+.imp-body #imp-mode{width:auto;font-size:14px;padding:7px;min-height:36px;background:var(--panel);color:var(--accent);font-weight:550;border-radius:10px}
+.imp-step{border-radius:17px;background:var(--soft);padding:15px 18px;align-items:stretch;flex-direction:column;gap:9px}
+.imp-step .secondary{border-radius:10px;color:var(--accent);font-size:14px;min-height:38px;padding-inline:14px}
+.imp-step p{font-size:14px;color:var(--secondary)}
+.imp-link{gap:6px;color:var(--accent);font-size:14px;min-height:34px;font-weight:500}
+.imp-body small,.pack-list small{color:var(--muted);font-size:13px;line-height:1.65}
+.imp .privacy{font-size:12px;gap:6px}
+.imp-body #deck-text{margin-block:-5px;line-height:1.7;min-height:124px}
+.imp .imp-error:empty,.imp [hidden]{display:none}
+.imp p.imp-error{color:var(--red)}
+.imp p.imp-warning{color:var(--ink);background:#f7bc4526;padding:12px 16px;border-radius:12px}
+.imp button:disabled{opacity:.5;cursor:default}
+.imp-choices{margin-bottom:-8px}
+.imp-pills{gap:2px}
+.imp-pills button{font-size:13px;border-radius:10px;min-height:35px;color:var(--secondary);padding-inline:12px}
+.imp-pills [aria-pressed=true]{color:var(--accent);background:var(--soft);font-weight:580}
+.imp-row{border-top:1px solid var(--line);gap:6px}
+.imp-row label,.imp-row>button:first-child{padding:10px 6px;min-width:34px;justify-content:center;align-self:stretch;cursor:pointer}
+.imp-row input[type=checkbox]{accent-color:var(--accent);width:19px;height:19px;margin:0;cursor:pointer}
+.imp-outline{gap:10px;min-width:0;text-align:left;justify-content:space-between;flex:1;line-height:1.55;padding:14px 0}
+.imp-outline>span{display:grid;gap:5px;min-width:0}
+.imp-outline strong,.imp-outline span span,.imp-outline small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.imp-outline strong{font-size:15px;font-weight:580}
+.imp-outline span span{font-size:14px;color:var(--secondary);white-space:pre-line}
+.imp-outline small{-webkit-line-clamp:1;font-size:12px}
+.imp-outline em{font-size:12px;font-style:normal}
+.imp-outline .ic,.dup .imp-outline{color:var(--muted)}
+.caution em,.caution>button:first-child{color:#ab5c11}
+[data-theme=dark] .caution em,[data-theme=dark] .caution>button:first-child{color:#ffbf69}
+.imp-done{text-align:center}
+.imp-done>div{margin:4px auto;color:var(--accent);background:var(--soft);width:58px;height:58px;display:grid;place-items:center;border-radius:50%}
+.pack-list{gap:0;padding-block:5px;max-height:57vh;overflow:auto}
+.pack-list article{gap:14px;font-size:14px}
+.pack-list article+article{border-top:1px solid var(--line)}
+.pack-list button[data-view]{gap:14px;padding:17px 0;flex:1;min-width:0;text-align:left;color:var(--accent)}
+.pack-list button div{display:grid;gap:3px;margin-right:auto;color:var(--ink)}
+.pack-list p{padding:24px 0;text-align:center}
+.pack-list .danger-text{font-size:13px;padding:10px 1px}
+@media(hover:hover){
+  .imp-link:hover{text-decoration:underline}
+  .imp-outline:hover strong,.pack-list button:hover strong{color:var(--accent)}
+}
+@media(max-width:1120px){
+  .top-actions{gap:9px}
+  .import-open{padding-inline:13px}
+}
+@media(min-width:701px) and (max-width:850px){
+  .search-btn{min-width:186px}
+}
+@media(max-width:700px){
+  .import-open{height:40px;min-height:40px}
+  .toolbar{gap:6px}
+  .toolbar button{padding-inline:10px}
+}
+@media(max-width:550px){
+  .top-actions .create span{display:none}
+  .top-actions .create{padding:0;width:40px}
+  .top-actions .create .ic{width:21px;height:21px}
+  .import-open{padding-inline:11px;gap:5px}
+  .toolbar button .ic{display:none}
+  .imp-body{padding:15px;gap:12px}
+  .imp-step{padding:12px;gap:8px}
+  .imp-step p,.imp-body small{font-size:13px}
+  .imp-body #imp-mode{font-size:13px}
+  .imp-body .privacy{font-size:12px}
+  .imp-line b{font-size:14px}
+  .imp-step .secondary{padding-inline:10px}
+  .imp-pills button{padding:0 7px;font-size:12px}
+  .imp .imp-link{font-size:13px}
+  .imp-body .pair{gap:9px}
+  .imp-body .pair :is(select,input){padding-inline:8px}
+  .imp-row{gap:2px}
+  .imp-row label,.imp-row>button:first-child{min-width:32px;padding-left:2px}
+}
+@media(max-width:408px){
+  .date .demo-note{display:none}
+  .toolbar button{padding-inline:8px;font-size:12px}
+  .top-actions{gap:6px}
+}
+@media(max-width:359px){
+  .import-open .ic{display:none}
+  .top-actions .create,.search-btn{width:36px}
+  .imp-pills button{padding-inline:5px}
+  .imp-line{gap:4px}
+  .imp-step .imp-line b{font-size:13px}
+  .toolbar button{padding-inline:6px}
+}
+@media(max-height:500px){
+  .imp :is(.pop-head,.pop-foot){padding-block:9px}
+}

@@ -88,6 +88,7 @@ function fields(object, keys, label) {
 
 const subjectFields = ['id', 'name', 'color', 'icon']
 const cardFields = ['id', 'subjectId', 'title', 'answer', 'tags', 'category', 'keywords', 'demo', 'due', 'created', 'grade', 'stage']
+const importedFields = [...cardFields, 'origin']
 const logFields = ['cardId', 'day', 'grade']
 const text = value => typeof value === 'string'
 const filled = value => text(value) && value.trim().length > 0
@@ -118,7 +119,13 @@ function validate(state) {
   const days = new Set()
   const cardIds = new Set()
   for (const card of cards) {
-    fields(card, cardFields, '卡片')
+    const imported=card != null && Object.hasOwn(card,'origin')
+    fields(card, imported ? importedFields : cardFields, '卡片')
+    if(imported){
+      fields(card.origin,['batch','name','source'],'资料来源')
+      const {batch,name,source}=card.origin
+      check(!card.demo && key(batch) && filled(name) && text(source),'资料来源')
+    }
     check(key(card.id) && !cardIds.has(card.id) && subjectIds.has(card.subjectId)
       && filled(card.title) && filled(card.answer) && text(card.category)
       && list(card.tags) && list(card.keywords) && typeof card.demo === 'boolean'

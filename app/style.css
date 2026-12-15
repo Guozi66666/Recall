@@ -114,14 +114,14 @@ kbd{font:inherit}
 .empty{min-height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--muted);gap:16px;padding:20px;text-align:center}
 
 /* Settings and native dialogs */
-.settings{display:grid;gap:27px}
+.settings{display:grid;grid-template-columns:minmax(0,1fr);gap:27px}
 .settings h2{font-size:16px;margin:0 0 12px 4px}
 .settings .panel{overflow:hidden}
 .setting{width:100%;gap:15px;padding:17px 22px;text-align:left}
 .setting+.setting{border-top:1px solid var(--line)}
 .setting>.ic:first-child{color:var(--accent)}
 .setting div{flex:1;min-width:0;font-weight:500}
-.setting small{display:block;color:var(--muted);font-size:13px;margin-top:4px;font-weight:400}
+.setting small{display:block;color:var(--muted);font-size:13px;margin-top:4px;font-weight:400;white-space:normal;overflow-wrap:anywhere}
 .themes{display:grid;grid-template-columns:repeat(3,1fr);padding:8px;gap:8px}
 .themes button{display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 0;border-radius:13px}
 .themes button[aria-pressed=true]{background:var(--soft);color:var(--accent);font-weight:560}

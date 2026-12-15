@@ -16,11 +16,13 @@ export function settings(ctx){
       ${[['system','monitor','跟随系统'],['light','sun','浅色'],['dark','moon','深色']].map(([key,symbol,label])=>`<button data-action="${key}" aria-pressed="${theme===key}">${icon(symbol)}${label}</button>`).join('')}
     </div></section>
     <section><h2>数据与离线</h2><div class="panel">
+      ${row('import','upload','批量导入','粘贴 AI 整理的卡片，或读取 TXT、MD、JSON 文件')}
+      ${row('batches','layers','导入记录','按资料查看卡片或撤销整批导入')}
       ${row('data','database','数据管理','导出备份、恢复备份与 iCloud 云盘')}
       ${row('offline','wifi-off','安装与离线使用','检查此设备上的离线状态')}
       ${hasDemo(ctx.state)?row('demo','layers','管理演示数据','移除演示卡片、示例记录和示例考试'):''}
     </div></section>
-    <p class="notice">知忆 · Recall　1.0　/　数据仅保存在此设备，演示内容仅供功能体验。</p>
+    <p class="notice">知忆 · Recall　1.1　/　数据仅保存在此设备，演示内容仅供功能体验。</p>
   </div>`
 }
 function backupFile(state){

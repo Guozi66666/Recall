@@ -1,11 +1,12 @@
 // Increment on release. Cache only the app shell inside this project's directory.
 const prefix = 'recall:' + self.registration.scope + ':'
-const version = prefix + '1.0.1'
+const version = prefix + '1.1.0'
 const files = [
   'index.html','style.css','main.js','ui.js','icons.js','editors.js','settings.js',
   'seed.js','store.js','review.css','review.js','stats.css','stats.js',
   'manifest.webmanifest','logo.svg','flame.svg','calendar.svg','study.webp','night.webp',
-  'icon-180.png','icon-192.png','icon-512.png'
+  'icon-180.png','icon-192.png','icon-512.png',
+  'import.css','import.js','format.js','batches.js'
 ].map(file => new URL(file,self.registration.scope).href)
 
 self.addEventListener('install', event => {

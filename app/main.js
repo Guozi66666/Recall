@@ -4,6 +4,7 @@ import { stats, bindStats } from './stats.js'
 import { review } from './review.js'
 import { openEditor, subjectEditor, manageSubjects, details } from './editors.js'
 import { settings, settingsAction } from './settings.js'
+import { openImport, showBatches } from './import.js'
 
 const pages = {
   home:['首页','house'], library:['知识库','book-open'], errors:['错题本','bookmark'],
@@ -11,7 +12,7 @@ const pages = {
 }
 const $ = selector=>document.querySelector(selector)
 const media = matchMedia('(prefers-color-scheme: dark)')
-let state, saving=false, page='home', subject='', filter='', category='', limit=60, lastDay
+let state, saving=false, page='home', subject='', filter='', category='', batch='', limit=60, lastDay
 const ctx = {get state(){return state},get subject(){return subject},esc,icon,badge,modal,close,toast,commit,render,progress,go}
 function due(){
   const day=today()
@@ -66,7 +67,8 @@ function header(){
   const title=page==='home'?'今日学习':sub && page==='library'?esc(sub.name):pages[page][0]
   return `<header><div class="heading"><h1>${title}</h1>${page==='home'?`<div class="date">${date}${state.cards.some(c=>c.demo)?'<button class="demo-note" data-action="demo">含演示数据</button>':''}</div>`:''}</div>
     <div class="top-actions"><button class="search-btn" data-action="search" aria-label="全局搜索">${icon('search',18)}<span>搜索知识点…</span><kbd>${/Mac|iPad|iPhone/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button>
-    ${button('new','<span>新建卡片</span>','plus','primary create')}</div></header>`
+    <button type="button" data-action="import" class="secondary import-open" aria-label="批量导入">${icon('upload',17)}<span>导入</span></button>
+    <button type="button" data-action="new" class="primary create" aria-label="新建卡片">${icon('plus',18)}<span>新建卡片</span></button></div></header>`
 }
 function home(){
   const {examName,examDate}=state.settings
@@ -110,7 +112,7 @@ function listItems(cards,isHome=false){
 }
 function filteredCards(){
   const base=page==='home'?due():page==='errors'?state.cards.filter(c=>c.grade!==null && c.grade<3):state.cards
-  let list=base.filter(c=>!subject||c.subjectId===subject)
+  let list=base.filter(c=>(!subject||c.subjectId===subject)&&(!batch||c.origin?.batch===batch))
   const categories=[...new Set(list.map(c=>c.category).filter(Boolean))]
   if(!categories.includes(category)) category=''
   if(category) list=list.filter(c=>c.category===category)
@@ -122,9 +124,11 @@ function collection(){
   const {list,categories}=filteredCards()
   const subjects=[['','全部科目'],...state.subjects.map(s=>[s.id,s.name])]
   const gradesList=[['','全部状态'],['due','到期复习'],...grades.map((g,i)=>[String(i),g]),['null','未学习']]
-  const actions=page==='library' ? button('subjects','管理科目','settings2') : ''
+  const actions=page==='library' ? button('subjects','管理科目','settings2')+button('batches','导入记录','layers') : ''
+  const pack=batch && state.cards.find(c=>c.origin?.batch===batch)?.origin
   return `
     ${!isHome?`<div class="toolbar">${actions}${wrong?'<span>自评为掌握后自动移出</span>':''}${list.length?button('practice-list','背诵所选范围','play','secondary tinted'):''}</div>`:''}
+    ${pack?`<button class="pack-filter" data-action="clear-filter">${icon('file-text',17)}${esc(pack.name)}${icon('x',16)}</button>`:''}
     <div class="section-head">
       <h2>${isHome?'复习清单':wrong?'未掌握':'知识卡片'}<span class="count">${list.length}</span></h2>
       <div class="filters">
@@ -140,6 +144,7 @@ function collection(){
 function render(){
   lastDay=today()
   if(subject && !state.subjects.some(s=>s.id===subject)) subject=''
+  if(batch && !state.cards.some(c=>c.origin?.batch===batch)) batch=''
   syncTheme()
   sidebar()
   const body = page==='home'?home():page==='stats'?stats(ctx):page==='settings'?settings(ctx):collection()
@@ -148,10 +153,11 @@ function render(){
     ${demo && page!=='settings'?`<div class="notice">包含演示卡片与示例记录 <button data-action="demo">管理演示数据</button></div>`:''}</div>`
   if(page==='stats') bindStats(ctx)
 }
-function go(key,id=''){
+function go(key,id='',batchId=''){
   close()
   page=key
   subject=id
+  batch=batchId
   filter=category=''
   limit=60
   render()
@@ -162,7 +168,7 @@ function search(){
   d.setAttribute('aria-label','全局搜索')
   const input=d.querySelector('input')
   const results=d.querySelector('.matches')
-  const index=state.cards.map(c=>[subjectOf(c).name,c.title,c.category,c.answer,...c.tags,...c.keywords].join(' ').toLocaleLowerCase())
+  const index=state.cards.map(c=>[subjectOf(c).name,c.title,c.category,c.answer,...c.tags,...c.keywords,c.origin?.name,c.origin?.source].join(' ').toLocaleLowerCase())
   let max=40
   function update(){
     const tokens=input.value.trim().toLocaleLowerCase().split(/\s+/)
@@ -195,6 +201,8 @@ document.addEventListener('click',e=>{
   switch(action){
     case 'close':return close()
     case 'search':return search()
+    case 'import':return openImport(ctx)
+    case 'batches':return showBatches(ctx)
     case 'browse': return go('library')
     case 'start':return review(ctx,due())
     case 'practice':return review(ctx,[card])
